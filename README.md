@@ -1,8 +1,8 @@
 
-<H3>ENTER YOUR NAME</H3>
-<H3>ENTER YOUR REGISTER NO.</H3>
+<H3>NAME: Mubarak R</H3>
+<H3>REGISTER NO: 212224220066</H3>
 <H3>EX. NO.4</H3>
-<H3>DATE:</H3>
+<H3>DATE: 30-11-2026</H3>
 <H1 ALIGN =CENTER>Implementation of MLP with Backpropagation for Multiclassification</H1>
 <H3>Aim:</H3>
 To implement a Multilayer Perceptron for Multi classification
@@ -114,13 +114,98 @@ Normalize our dataset.
 
 8. Finally, call the functions confusion_matrix(), and the classification_report() in order to evaluate the performance of our classifier.
 
-<H3>Program:</H3> 
+### Program:
 
-Insert your code here
+```
+import pandas as pd
+import sklearn
+from sklearn import preprocessing
+from sklearn.model_selection import train_test_split
+from sklearn.preprocessing import StandardScaler
+from sklearn.neural_network import MLPClassifier
+from sklearn.metrics import classification_report, confusion_matrix
 
-<H3>Output:</H3>
+url = 'https://archive.ics.uci.edu/ml/machine-learning-databases/00236/seeds_dataset.txt'
 
-Show your results here
+names = [
+    'Area',
+    'Perimeter',
+    'Compactness',
+    'Length_of_kernel',
+    'Width_of_kernel',
+    'Asymmetry_coefficient',
+    'Length_of_kernel_groove',
+    'Class'
+]
 
-<H3>Result:</H3>
+seedsdata = pd.read_csv(url, sep=r'\s+', header=None, names=names)
+
+print(seedsdata.head())
+
+X = seedsdata.iloc[:, 0:7]
+
+y = seedsdata[['Class']].copy()
+
+y['Class'] = y['Class'].map({
+    1: 'Kama',
+    2: 'Rosa',
+    3: 'Canadian'
+})
+
+print(X.head())
+print(y.head())
+
+print(y.Class.unique())
+
+le = preprocessing.LabelEncoder()
+
+y = y.apply(le.fit_transform)
+
+print(y.head())
+
+X_train, X_test, y_train, y_test = train_test_split(
+    X,
+    y,
+    test_size=0.20,
+    random_state=42,
+    stratify=y
+)
+
+scaler = StandardScaler()
+
+scaler.fit(X_train)
+
+X_train = scaler.transform(X_train)
+
+X_test = scaler.transform(X_test)
+
+mlp = MLPClassifier(
+    hidden_layer_sizes=(10, 10, 10),
+    max_iter=1000,
+    random_state=42
+)
+
+mlp.fit(X_train, y_train.values.ravel())
+
+predictions = mlp.predict(X_test)
+
+print(predictions)
+
+print(confusion_matrix(y_test, predictions))
+
+print(
+    classification_report(
+        y_test,
+        predictions,
+        target_names=le.classes_
+    )
+)
+```
+
+### Output:
+
+<img width="652" height="1030" alt="image" src="https://github.com/user-attachments/assets/cbe3adef-b4ab-44a1-b4d0-bfdd183a1a77" />
+
+
+### Result:
 Thus, MLP is implemented for multi-classification using python.
